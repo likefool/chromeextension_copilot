@@ -1,0 +1,12 @@
+{
+  "name": "alike-browserextension-copilot",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "echo 'Run workspace tests individually' && exit 0",
+    "mock-sse": "node tests/mocks/mock-sse-server.js"
+  }
+}

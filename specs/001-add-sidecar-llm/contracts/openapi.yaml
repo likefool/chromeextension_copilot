@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: Sidecar LLM Proxy (POC)
+  version: '0.1.0'
+paths:
+  /v1/llm/stream:
+    post:
+      summary: Start LLM streaming request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                prompt:
+                  type: string
+                max_tokens:
+                  type: integer
+                stop:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: SSE stream (text/event-stream)
